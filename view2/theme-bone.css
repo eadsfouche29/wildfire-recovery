@@ -1,0 +1,17 @@
+/* Bone color scheme (proposal, not yet agreed with the team), matching View 1's theme-bone.css.
+   Only loaded when the page is opened with ?theme=bone; the normal page never includes it.
+   Overrides the color tokens in style.css. Backgrounds are neutral shades of white; the palette applies in light and
+   dark mode alike. The selector matches style.css's dark-mode rule in specificity and comes later, so it wins.
+   Data colors (the NDVI ramp, the orange noise floor) are unchanged. */
+:root:not([data-theme="none"]){
+  --bg:#F5F5F5;      /* soft white: page background */
+  --panel:#F5F5F5;   /* side panel */
+  --stage:#FFFFFF;   /* pure white behind the 3D scene */
+  --ink:#000000;     /* all text is black */
+  --mut:#000000;     /* secondary text black too; hierarchy comes from size and weight */
+  --line:#E3E3E3;    /* light gray borders and dividers */
+  --accent:#000000;
+  color-scheme:light;
+}
+/* text keeps its color on hover */
+.back:hover{color:var(--ink)}
